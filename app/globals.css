@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 204 33% 97%;
+    --foreground: 220 32% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 32% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 32% 12%;
+    --primary: 192 82% 37%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 30% 94%;
+    --secondary-foreground: 220 32% 12%;
+    --muted: 210 24% 92%;
+    --muted-foreground: 220 12% 42%;
+    --accent: 173 58% 94%;
+    --accent-foreground: 185 82% 20%;
+    --destructive: 350 83% 55%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 26% 88%;
+    --input: 214 26% 88%;
+    --ring: 192 82% 37%;
+    --success: 145 63% 42%;
+    --warning: 43 96% 56%;
+    --info: 221 83% 58%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 220 38% 8%;
+    --foreground: 210 40% 96%;
+    --card: 220 31% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 220 31% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 190 95% 44%;
+    --primary-foreground: 220 38% 8%;
+    --secondary: 220 24% 18%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 220 24% 16%;
+    --muted-foreground: 218 12% 72%;
+    --accent: 201 59% 18%;
+    --accent-foreground: 191 80% 78%;
+    --destructive: 350 73% 58%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 191 97% 55%;
+    --success: 145 70% 48%;
+    --warning: 43 94% 56%;
+    --info: 221 89% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: theme("backgroundImage.mesh-light");
+    font-family: Aptos, "Segoe UI Variable", "Segoe UI", sans-serif;
+    min-height: 100vh;
+  }
+
+  .dark body {
+    background-image: theme("backgroundImage.mesh-dark");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: Bahnschrift, "Aptos Display", Aptos, "Segoe UI Variable", sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+}
+
+@layer utilities {
+  .surface-glow {
+    position: relative;
+  }
+
+  .surface-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 32%),
+      linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.06));
+    opacity: 0.9;
+  }
+
+  .dashboard-dots {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.18) 1px, transparent 0),
+      linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.02));
+    background-size: 24px 24px, 100% 100%;
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, rgb(8 145 178), rgb(14 116 144), rgb(180 83 9));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
